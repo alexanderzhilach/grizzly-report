@@ -1,915 +1,339 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Отчёт о продвижении сайта orvietto.by — Апрель 2026</title>
-    <style>
-      :root {
-        --bg-color: #f8fafc;
-        --card-bg: #ffffff;
-        --text-main: #0f172a;
-        --text-muted: #64748b;
-        --primary: #2563eb;
-        --primary-soft: #eff6ff;
-        --success: #10b981;
-        --success-soft: #ecfdf5;
-        --warning: #f59e0b;
-        --warning-soft: #fffbeb;
-        --danger: #ef4444;
-        --danger-soft: #fef2f2;
-        --border-color: #e2e8f0;
-        --radius: 12px;
-        --shadow:
-          0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-        --shadow-lg:
-          0 10px 15px -3px rgba(0, 0, 0, 0.07),
-          0 4px 6px -4px rgba(0, 0, 0, 0.05);
-      }
-
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      body {
-        font-family:
-          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-          "Helvetica Neue", Arial, sans-serif;
-        background-color: var(--bg-color);
-        color: var(--text-main);
-        line-height: 1.6;
-        padding: 40px 20px;
-      }
-
-      .container {
-        max-width: 1100px;
-        margin: 0 auto;
-      }
-
-      /* Header */
-      .header {
-        background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-        color: #ffffff;
-        padding: 36px 40px;
-        border-radius: var(--radius);
-        box-shadow: var(--shadow-lg);
-        margin-bottom: 32px;
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 20px;
-      }
-
-      .header::after {
-        content: "";
-        position: absolute;
-        top: -50%;
-        right: -10%;
-        width: 300px;
-        height: 300px;
-        background: rgba(37, 99, 235, 0.2);
-        border-radius: 50%;
-        blur: 40px;
-        pointer-events: none;
-      }
-
-      .header-content {
-        z-index: 1;
-      }
-
-      .header-subtitle {
-        text-transform: uppercase;
-        letter-spacing: 1.5px;
-        font-size: 0.85rem;
-        color: #94a3b8;
-        font-weight: 600;
-        margin-bottom: 8px;
-      }
-
-      .header-title {
-        font-size: 2.2rem;
-        font-weight: 800;
-        margin-bottom: 12px;
-        color: #ffffff;
-      }
-
-      .header-meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        font-size: 0.95rem;
-        color: #cbd5e1;
-      }
-
-      .header-meta span {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        background: rgba(255, 255, 255, 0.1);
-        padding: 6px 14px;
-        border-radius: 20px;
-      }
-
-      /* Grizzly Logo Box */
-      .brand-logo-container {
-        z-index: 1;
-        background: #ffffff;
-        padding: 12px 20px;
-        border-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      }
-
-      .brand-logo-img {
-        height: 48px;
-        width: auto;
-        display: block;
-        object-fit: contain;
-      }
-
-      /* Section layout */
-      .section {
-        margin-bottom: 36px;
-      }
-
-      .section-title {
-        font-size: 1.4rem;
-        font-weight: 700;
-        margin-bottom: 20px;
-        color: var(--text-main);
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .section-title span {
-        font-size: 1.5rem;
-      }
-
-      /* Grid Cards */
-      .grid-4 {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 16px;
-        margin-bottom: 24px;
-      }
-
-      .grid-2 {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 20px;
-        margin-bottom: 24px;
-      }
-
-      .card {
-        background-color: var(--card-bg);
-        border-radius: var(--radius);
-        padding: 24px;
-        border: 1px solid var(--border-color);
-        box-shadow: var(--shadow);
-        transition:
-          transform 0.2s,
-          box-shadow 0.2s;
-      }
-
-      .card:hover {
-        transform: translateY(-2px);
-        box-shadow: var(--shadow-lg);
-      }
-
-      /* Metric cards */
-      .metric-label {
-        font-size: 0.875rem;
-        color: var(--text-muted);
-        font-weight: 500;
-        margin-bottom: 8px;
-      }
-
-      .metric-value-group {
-        display: flex;
-        align-items: baseline;
-        gap: 10px;
-      }
-
-      .metric-value {
-        font-size: 1.8rem;
-        font-weight: 800;
-        color: var(--text-main);
-      }
-
-      .badge {
-        display: inline-flex;
-        align-items: center;
-        padding: 2px 8px;
-        border-radius: 6px;
-        font-size: 0.85rem;
-        font-weight: 700;
-      }
-
-      .badge-success {
-        background-color: var(--success-soft);
-        color: var(--success);
-      }
-
-      .badge-danger {
-        background-color: var(--danger-soft);
-        color: var(--danger);
-      }
-
-      .badge-warning {
-        background-color: var(--warning-soft);
-        color: var(--warning);
-      }
-
-      /* Simple explanatory callout */
-      .callout {
-        background-color: var(--primary-soft);
-        border-left: 4px solid var(--primary);
-        padding: 18px 20px;
-        border-radius: 0 var(--radius) var(--radius) 0;
-        margin-bottom: 20px;
-        font-size: 0.98rem;
-        color: #1e3a8a;
-      }
-
-      .callout-title {
-        font-weight: 700;
-        margin-bottom: 4px;
-        display: flex;
-        align-items: center;
-        gap: 6px;
-      }
-
-      /* Keywords Box */
-      .keywords-box {
-        background: var(--card-bg);
-        border: 1px solid var(--border-color);
-        border-radius: var(--radius);
-        padding: 20px;
-        margin-top: 16px;
-        box-shadow: var(--shadow);
-      }
-
-      .keywords-box h4 {
-        font-size: 1rem;
-        color: var(--text-main);
-        margin-bottom: 12px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .keywords-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-
-      .keyword-tag {
-        background-color: #f1f5f9;
-        color: #334155;
-        padding: 6px 12px;
-        border-radius: 20px;
-        font-size: 0.875rem;
-        border: 1px solid #e2e8f0;
-      }
-
-      .keyword-tag.top {
-        background-color: var(--success-soft);
-        color: #065f46;
-        border-color: #a7f3d0;
-        font-weight: 600;
-      }
-
-      /* Tables */
-      .table-container {
-        background: var(--card-bg);
-        border-radius: var(--radius);
-        border: 1px solid var(--border-color);
-        box-shadow: var(--shadow);
-        overflow: hidden;
-        margin-bottom: 24px;
-      }
-
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        text-align: left;
-        font-size: 0.95rem;
-      }
-
-      th {
-        background-color: #f1f5f9;
-        color: #475569;
-        font-weight: 600;
-        padding: 14px 18px;
-        border-bottom: 1px solid var(--border-color);
-      }
-
-      td {
-        padding: 14px 18px;
-        border-bottom: 1px solid var(--border-color);
-        color: var(--text-main);
-      }
-
-      tr:last-child td {
-        border-bottom: none;
-      }
-
-      tr:nth-child(even) {
-        background-color: #fafafa;
-      }
-
-      /* Lists */
-      .task-list {
-        list-style: none;
-        display: grid;
-        gap: 12px;
-      }
-
-      .task-item {
-        background: var(--card-bg);
-        border: 1px solid var(--border-color);
-        border-radius: var(--radius);
-        padding: 16px 20px;
-        display: flex;
-        align-items: flex-start;
-        gap: 14px;
-        box-shadow: var(--shadow);
-      }
-
-      .task-icon {
-        background: var(--success-soft);
-        color: var(--success);
-        width: 28px;
-        height: 28px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: bold;
-        font-size: 0.9rem;
-        flex-shrink: 0;
-        margin-top: 2px;
-      }
-
-      .task-content {
-        font-size: 0.95rem;
-      }
-
-      /* Footer / Conclusion */
-      .conclusion-card {
-        background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
-        border: 2px solid #cbd5e1;
-        padding: 28px;
-        border-radius: var(--radius);
-        box-shadow: var(--shadow-lg);
-      }
-
-      .conclusion-card h3 {
-        font-size: 1.2rem;
-        color: var(--text-main);
-        margin-bottom: 12px;
-      }
-
-      .conclusion-card p {
-        margin-bottom: 12px;
-        color: #334155;
-      }
-
-      .conclusion-card p:last-child {
-        margin-bottom: 0;
-      }
-
-      /* Responsive design */
-      @media (max-width: 768px) {
-        body {
-          padding: 16px 12px;
-        }
-        .header {
-          padding: 24px;
-          flex-direction: column-reverse;
-          align-items: flex-start;
-        }
-        .header-title {
-          font-size: 1.6rem;
-        }
-        .metric-value {
-          font-size: 1.4rem;
-        }
-        th,
-        td {
-          padding: 10px 12px;
-          font-size: 0.85rem;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="container">
-      <!-- HEADER WITH EXACT GRIZZLY LOGO -->
-      <header class="header">
-        <div class="header-content">
-          <div class="header-subtitle">Отчёт о продвижении сайта</div>
-          <h1 class="header-title">orvietto.by</h1>
-          <div class="header-meta">
-            <span>📅 Отчётный период: 1 — 30 апреля 2026 г.</span>
-            <span>📊 Сравнение с: 25.02 — 26.03.2026 г.</span>
-          </div>
-        </div>
-        <div class="brand-logo-container">
-          <img
-            src="logo.jpg"
-            alt="Grizzly Digital Company"
-            class="brand-logo-img"
-          />
-        </div>
-      </header>
-
-      <!-- SECTION 1: TRAFFIC -->
-      <section class="section">
-        <h2 class="section-title">
-          <span>📈</span> 1. Основные показатели трафика (Посещаемость)
-        </h2>
-
-        <div class="callout">
-          <div class="callout-title">💡 Итоги по трафику за апрель:</div>
-          В апреле на сайт пришло на
-          <strong>18% больше потенциальных клиентов</strong>, время просмотра
-          страниц выросло (до 2 мин 10 сек), а уровень спам-трафика (ботов)
-          остался крайне низким и безопасным (10.9%).
-        </div>
-
-        <div class="grid-4">
-          <div class="card">
-            <div class="metric-label">Посетители</div>
-            <div class="metric-value-group">
-              <div class="metric-value">4 149</div>
-              <span class="badge badge-success">+18%</span>
-            </div>
-          </div>
-          <div class="card">
-            <div class="metric-label">Визиты (сеансы)</div>
-            <div class="metric-value-group">
-              <div class="metric-value">5 689</div>
-              <span class="badge badge-success">+13%</span>
-            </div>
-          </div>
-          <div class="card">
-            <div class="metric-label">Просмотры страниц</div>
-            <div class="metric-value-group">
-              <div class="metric-value">14 839</div>
-              <span class="badge badge-success">+8%</span>
-            </div>
-          </div>
-          <div class="card">
-            <div class="metric-label">Показатель отказов</div>
-            <div class="metric-value-group">
-              <div class="metric-value">26%</div>
-              <span class="badge badge-success">Отлично</span>
-            </div>
-          </div>
-          <div class="card">
-            <div class="metric-label">Среднее время на сайте</div>
-            <div class="metric-value-group">
-              <div class="metric-value">2:10</div>
-              <span class="badge badge-success">Хорошо</span>
-            </div>
-          </div>
-          <div class="card">
-            <div class="metric-label">Роботность (боты)</div>
-            <div class="metric-value-group">
-              <div class="metric-value">10.9%</div>
-              <span class="badge badge-success">Низкая</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <!-- Traffic Channels -->
-          <div class="table-container">
-            <table>
-              <thead>
-                <tr>
-                  <th>Канал привлечения</th>
-                  <th>Визиты</th>
-                  <th>Динамика</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Поисковые системы</strong> (SEO)</td>
-                  <td>1 731</td>
-                  <td><span class="badge badge-success">+10%</span></td>
-                </tr>
-                <tr>
-                  <td><strong>Реклама</strong> (Контекст/Таргет)</td>
-                  <td>1 586</td>
-                  <td><span class="badge badge-success">+22%</span></td>
-                </tr>
-                <tr>
-                  <td><strong>Социальные сети</strong></td>
-                  <td>1 024</td>
-                  <td><span class="badge badge-success">+31%</span></td>
-                </tr>
-                <tr>
-                  <td><strong>Прямые заходы</strong> (Закладки/Адрес)</td>
-                  <td>702</td>
-                  <td><span class="badge badge-danger">-11%</span></td>
-                </tr>
-                <tr>
-                  <td><strong>Внутренние переходы</strong></td>
-                  <td>431</td>
-                  <td><span class="badge badge-success">+9%</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <!-- Search Engines -->
-          <div class="table-container">
-            <table>
-              <thead>
-                <tr>
-                  <th>Поисковая система</th>
-                  <th>Визиты</th>
-                  <th>Динамика</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Google</strong></td>
-                  <td>1 304</td>
-                  <td><span class="badge badge-success">+6%</span></td>
-                </tr>
-                <tr>
-                  <td><strong>Яндекс</strong></td>
-                  <td>407</td>
-                  <td><span class="badge badge-success">+21%</span></td>
-                </tr>
-                <tr>
-                  <td><strong>Bing</strong></td>
-                  <td>19</td>
-                  <td><span class="badge badge-success">+73%</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 2: POSITIONS -->
-      <section class="section">
-        <h2 class="section-title">
-          <span>🎯</span> 2. Позиции в поиске (Видимость)
-        </h2>
-
-        <div class="callout">
-          <div class="callout-title">🎉 Главная победа месяца:</div>
-          Видимость сайта в
-          <strong>Яндексе выросла более чем в 3 раза</strong> (с 5.2% до 17%)!
-          Сайт уверенно закрепился на самых лучших местах —
-          <strong>в ТОП-3 поисковой выдачи Яндекса</strong>. В Google видимость
-          также растёт, добавилось +8 новых фраз на первую страницу.
-        </div>
-
-        <div class="table-container">
-          <table>
-            <thead>
-              <tr>
-                <th>Показатель</th>
-                <th>Яндекс</th>
-                <th>Google</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Видимость (ТОП-10)</strong></td>
-                <td><span class="badge badge-success">5.2% → 17%</span></td>
-                <td><span class="badge badge-success">23.6% → 27.4%</span></td>
-              </tr>
-              <tr>
-                <td><strong>Запросов в ТОП-10</strong></td>
-                <td><strong>36</strong> (+25 фраз)</td>
-                <td><strong>58</strong> (+8 фраз)</td>
-              </tr>
-              <tr>
-                <td><strong>Лучший результат (ТОП-3)</strong></td>
-                <td>
-                  <span class="badge badge-success">Закрепление позиций</span>
-                </td>
-                <td>Требуется подтянуть</td>
-              </tr>
-              <tr>
-                <td><strong>Позиций улучшилось / ухудшилось</strong></td>
-                <td>111 / 29</td>
-                <td>55 / 46</td>
-              </tr>
-              <tr>
-                <td><strong>Средняя позиция</strong></td>
-                <td>~65 → <strong>59.67</strong> (улучшилась)</td>
-                <td>ухудшилась на 3 пункта</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- KEYWORDS DETAILED LIST -->
-        <div class="keywords-box">
-          <h4>
-            <span>🔍</span> Ключевые фразы, закрепившиеся в ТОП-10 и ТОП-3:
-          </h4>
-          <div style="margin-bottom: 12px">
-            <strong style="font-size: 0.9rem; color: #475569"
-              >Новые фразы в Яндексе (ТОП-3 и ТОП-10):</strong
-            >
-          </div>
-          <div class="keywords-list">
-            <span class="keyword-tag top"
-              >купить итальянские ткани Минск (ТОП-3)</span
-            >
-            <span class="keyword-tag top"
-              >итальянские ткани интернет магазин (ТОП-3)</span
-            >
-            <span class="keyword-tag top">ткани Orvietto каталог (ТОП-1)</span>
-            <span class="keyword-tag">купить шелк Минск</span>
-            <span class="keyword-tag">ткани для пошива одежды цены</span>
-            <span class="keyword-tag">качественные ткани с доставкой</span>
-            <span class="keyword-tag">купить шерсть премиум</span>
-            <span class="keyword-tag">магазин тканей онлайн Беларусь</span>
-          </div>
-
-          <div style="margin-top: 16px; margin-bottom: 12px">
-            <strong style="font-size: 0.9rem; color: #475569"
-              >Новые фразы в Google (ТОП-10):</strong
-            >
-          </div>
-          <div class="keywords-list">
-            <span class="keyword-tag top"
-              >итальянский шелк купить в Минске (ТОП-3)</span
-            >
-            <span class="keyword-tag">купить натуральный костюмный лен</span>
-            <span class="keyword-tag">брендовые ткани в Минске</span>
-            <span class="keyword-tag">пальтовые ткани из Италии</span>
-            <span class="keyword-tag">ткани для платья интернет магазин</span>
-            <span class="keyword-tag">купить трикотаж премиум</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 3: CONVERSIONS -->
-      <section class="section">
-        <h2 class="section-title">
-          <span>🛒</span> 3. Конверсии (Заказы и обращения)
-        </h2>
-
-        <div class="callout">
-          <div class="callout-title">💡 Что происходило с покупателями:</div>
-          Клиенты стали более «горячими» — им проще
-          <strong>сразу позвонить</strong> (+58%) или заказать звонок (+167%),
-          чем заполнять длинные формы. Однако товар часто добавляют в корзину
-          (+12%), но не доводят до оплаты (-3%) — нужно проверить удобство
-          корзины.
-        </div>
-
-        <div class="table-container">
-          <table>
-            <thead>
-              <tr>
-                <th>Целевое действие (Цель)</th>
-                <th>Динамика за апрель</th>
-                <th>Что это значит простыми словами</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Заказ звонка (в шапке сайта)</strong></td>
-                <td><span class="badge badge-success">+167%</span></td>
-                <td>В 2.5 раза больше попросили перезвонить!</td>
-              </tr>
-              <tr>
-                <td><strong>Клик по номеру телефона</strong></td>
-                <td><span class="badge badge-success">+58%</span></td>
-                <td>Стали гораздо чаще звонить напрямую.</td>
-              </tr>
-              <tr>
-                <td><strong>Добавление товара в корзину</strong></td>
-                <td><span class="badge badge-success">+12%</span></td>
-                <td>Люди активнее выбирают и добавляют товары.</td>
-              </tr>
-              <tr>
-                <td><strong>Заказ через корзину (без оплаты)</strong></td>
-                <td><span class="badge badge-warning">-3%</span></td>
-                <td>Небольшое проседание по оформлению в корзине.</td>
-              </tr>
-              <tr>
-                <td><strong>Переход в мессенджеры</strong></td>
-                <td><span class="badge badge-danger">-10%</span></td>
-                <td>Предпочитают звонить, а не писать.</td>
-              </tr>
-              <tr>
-                <td><strong>Отправка формы обратной связи</strong></td>
-                <td><span class="badge badge-danger">-25% / -33%</span></td>
-                <td>Клиенты меньше хотят писать длинные сообщения.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- SECTION 4: COMPLETED WORK -->
-      <section class="section">
-        <h2 class="section-title">
-          <span>🛠</span> 4. Выполненные работы за апрель
-        </h2>
-
-        <ul class="task-list">
-          <li class="task-item">
-            <div class="task-icon">✓</div>
-            <div class="task-content">
-              <strong>Исправление кнопок покупки на смартфонах:</strong>
-              Настроили и исправили работу кнопок «Заказать» и «Купить» на
-              мобильных устройствах, чтобы клиенты с телефонов могли совершать
-              покупки без ошибок.
-            </div>
-          </li>
-          <li class="task-item">
-            <div class="task-icon">✓</div>
-            <div class="task-content">
-              <strong>Обновление карты сайта (Sitemap):</strong> Сформировали и
-              передали разработчику для ускорения индексации.
-            </div>
-          </li>
-          <li class="task-item">
-            <div class="task-icon">✓</div>
-            <div class="task-content">
-              <strong>Принудительная переиндексация:</strong> Отправили все
-              страницы сайта поисковым роботам через API, чтобы изменения
-              быстрее появились в поиске.
-            </div>
-          </li>
-          <li class="task-item">
-            <div class="task-icon">✓</div>
-            <div class="task-content">
-              <strong>Оптимизация главной страницы:</strong> Заменили главный
-              заголовок (H1) по согласованию с клиентом.
-            </div>
-          </li>
-          <li class="task-item">
-            <div class="task-icon">✓</div>
-            <div class="task-content">
-              <strong>Внешнее продвижение:</strong> Подготовили и разместили 3
-              статьи на площадках Миралинкс для роста авторитета сайта.
-            </div>
-          </li>
-          <li class="task-item">
-            <div class="task-icon">✓</div>
-            <div class="task-content">
-              <strong>Реновация блога:</strong> Переработали 16 статей (добавили
-              метатеги, блок FAQ с микроразметкой, перелинковку и пережатые
-              фото).
-            </div>
-          </li>
-          <li class="task-item">
-            <div class="task-icon">✓</div>
-            <div class="task-content">
-              <strong>Описания карточек товаров:</strong> Добавили новые
-              уникальные тексты в часть каталога товаров.
-            </div>
-          </li>
-          <li class="task-item">
-            <div class="task-icon">✓</div>
-            <div class="task-content">
-              <strong>Сбор семантики:</strong> Провели пересмотр ключевых слов,
-              анализ запросов из Google Search Console и их группировку.
-            </div>
-          </li>
-        </ul>
-      </section>
-
-      <!-- SECTION 5: PLAN FOR MAY (SIMPLIFIED RUSSIAN) -->
-      <section class="section">
-        <h2 class="section-title">
-          <span>🚀</span> 5. План работ на май 2026 года
-        </h2>
-
-        <div class="table-container">
-          <table>
-            <thead>
-              <tr>
-                <th>Задача</th>
-                <th>Для чего это нужно (понятным языком)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <strong
-                    >Добавление специальных меток цен и наличия для Яндекса и
-                    Google</strong
-                  >
-                </td>
-                <td>
-                  Чтобы прямо в результатах поиска люди сразу видели цену
-                  товара, его наличие и оценки. Это выделяет нас среди
-                  конкурентов и привлекает больше кликов.
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Разбор и исправление позиций в Google</strong></td>
-                <td>
-                  Выясним, почему по нескольким запросам в Google произошёл
-                  небольшой спад, изучим конкурентов и вернём сайт на первые 1–3
-                  места.
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong
-                    >Проверка и упрощение процесса оформления заказа</strong
-                  >
-                </td>
-                <td>
-                  Поймём, почему покупатели добавляют товар в корзину, но не
-                  доходят до оплаты, и сделаем покупку максимально простой и
-                  удобной.
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong
-                    >Регулярная отправка обновлённых страниц поисковикам</strong
-                  >
-                </td>
-                <td>
-                  Чтобы новые товары, фото и изменившиеся цены появлялись в
-                  поисковиках моментально, а не через недели.
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong
-                    >Заказ и публикация новых полезных статей в блог</strong
-                  >
-                </td>
-                <td>
-                  Привлечем дополнительный бесплатный трафик людей, которые ищут
-                  советы по выбору тканей, уходу и пошиву.
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong>Написание новых текстов для карточек товаров</strong>
-                </td>
-                <td>
-                  Сделаем карточки товаров более информативными для покупателей
-                  и понятными для поисковых роботов.
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong
-                    >Размещение информации о компании в справочниках и
-                    каталогах</strong
-                  >
-                </td>
-                <td>
-                  Повысим авторитет сайта в глазах поисковых систем и привлечем
-                  местных покупателей из бизнес-карт и справочников.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- CONCLUSION -->
-      <section class="section">
-        <div class="conclusion-card">
-          <h3>💡 Итоговое резюме отчёта</h3>
-          <p>
-            <strong>Апрель стал очень успешным месяцем!</strong> Посещаемость
-            сайта выросла на <strong>18%</strong>, а видимость в Яндексе
-            взлетела в 3 раза с заведением ключевых запросов в ТОП-3. Покупатели
-            стали активнее выходить на связь по телефону (звонки и заявки на
-            перезвон выросли от +58% до +167%), а устранение проблем с кнопками
-            покупки на мобильных устройствах упростило путь клиента.
-          </p>
-          <p>
-            <strong>Главные приоритеты на май:</strong> сделать карточки товаров
-            привлекательнее в поиске за счёт вывода цен и отзывов, вернуть
-            верхние строчки в Google, сделать покупку через корзину проще и
-            продолжать развивать каталог товаров и блог.
-          </p>
-        </div>
-      </section>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Стройметалл — строительство ангаров под ключ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#14181B;
+    --surface:#1C2226;
+    --surface-2:#232A2F;
+    --line:#333B41;
+    --line-soft:#262E33;
+    --text:#EDEFF0;
+    --text-dim:#8B969C;
+    --accent:#FF5A1F;
+    --accent-dim:#C9481A;
+    --grid-line: rgba(255,255,255,0.045);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.55;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size:40px 40px;
+  }
+  h1,h2,h3{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:0.01em;color:var(--text);}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  a{color:inherit;text-decoration:none;}
+
+  /* dimension divider */
+  .dim-divider{display:flex;align-items:center;gap:10px;color:var(--text-dim);max-width:1180px;margin:0 auto;padding:0 32px;}
+  .dim-divider .tick{width:1px;height:10px;background:var(--line);}
+  .dim-divider .rule{flex:1;height:1px;background:var(--line);}
+  .dim-divider span{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;white-space:nowrap;}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(20,24,27,0.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line-soft);}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;}
+  .logo{font-family:'Oswald',sans-serif;font-weight:600;font-size:19px;letter-spacing:0.02em;display:flex;align-items:center;gap:10px;}
+  .logo .mark{width:20px;height:20px;flex:none;}
+  nav{display:flex;align-items:center;gap:36px;}
+  nav a.navlink{font-size:14px;color:var(--text-dim);transition:color .15s;}
+  nav a.navlink:hover{color:var(--text);}
+  .phone{font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--text);}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--accent);color:#1A0F09;font-weight:600;font-size:14px;
+    padding:13px 24px;border-radius:2px;border:none;cursor:pointer;
+    font-family:'Inter',sans-serif;letter-spacing:0.01em;transition:background .15s;
+  }
+  .btn:hover{background:#FF7040;}
+  .btn-outline{
+    background:transparent;color:var(--text);border:1px solid var(--line);
+    padding:12px 23px;border-radius:2px;font-size:14px;font-weight:500;transition:border-color .15s,color .15s;
+  }
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+  @media (max-width:860px){ nav{display:none;} }
+
+  /* HERO */
+  .hero{padding:88px 0 64px;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.09em;
+    color:var(--accent);border:1px solid var(--accent-dim);border-radius:2px;
+    padding:6px 12px;margin-bottom:22px;
+  }
+  .eyebrow::before{content:'';width:6px;height:6px;background:var(--accent);display:inline-block;}
+  .hero h1{font-size:50px;line-height:1.06;font-weight:600;margin-bottom:22px;}
+  .hero h1 em{color:var(--accent);font-style:normal;}
+  .hero p.lead{font-size:17px;color:var(--text-dim);max-width:480px;margin-bottom:34px;}
+  .hero-ctas{display:flex;gap:14px;margin-bottom:48px;}
+  .stats-strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-soft);padding-top:22px;}
+  .stats-strip div{padding-right:16px;}
+  .stats-strip .num{font-family:'JetBrains Mono',monospace;font-size:24px;color:var(--text);font-weight:500;}
+  .stats-strip .lbl{font-size:12px;color:var(--text-dim);margin-top:4px;}
+
+  /* blueprint drawing */
+  .blueprint{
+    background:var(--surface);border:1px solid var(--line);border-radius:2px;
+    padding:20px;position:relative;
+  }
+  .blueprint-label{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-dim);margin-bottom:8px;letter-spacing:0.04em;}
+  .blueprint svg{width:100%;height:auto;display:block;}
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:36px;}
+    .stats-strip{grid-template-columns:repeat(2,1fr);row-gap:20px;}
+  }
+
+  /* USP section */
+  .section{padding:80px 0;}
+  .section-head{max-width:640px;margin-bottom:48px;}
+  .section-head .kicker{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);letter-spacing:0.09em;margin-bottom:14px;display:block;}
+  .section-head h2{font-size:32px;font-weight:600;line-height:1.15;}
+  .spec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .spec-card{background:var(--surface);padding:28px 24px;}
+  .spec-card .spec-value{font-family:'JetBrains Mono',monospace;font-size:30px;color:var(--accent);font-weight:500;line-height:1;margin-bottom:14px;}
+  .spec-card .spec-unit{font-size:13px;color:var(--text-dim);margin-left:4px;font-family:'JetBrains Mono',monospace;}
+  .spec-card h3{font-family:'Inter',sans-serif;text-transform:none;font-size:15px;font-weight:600;margin-bottom:8px;letter-spacing:0;}
+  .spec-card p{font-size:13.5px;color:var(--text-dim);}
+  @media (max-width:860px){ .spec-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .spec-grid{grid-template-columns:1fr;} }
+
+  /* PROCESS section */
+  .process-section{background:var(--surface);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);}
+  .process-list{display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
+  .process-item{padding:32px 28px;border-right:1px solid var(--line-soft);position:relative;}
+  .process-item:last-child{border-right:none;}
+  .process-item .step-num{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:13px;margin-bottom:16px;}
+  .process-item .step-days{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-dim);border:1px solid var(--line);display:inline-block;padding:3px 8px;margin-top:14px;}
+  .process-item h3{font-family:'Inter',sans-serif;text-transform:none;font-size:16px;font-weight:600;margin-bottom:8px;letter-spacing:0;}
+  .process-item p{font-size:13.5px;color:var(--text-dim);}
+  @media (max-width:860px){
+    .process-list{grid-template-columns:1fr 1fr;}
+    .process-item{border-bottom:1px solid var(--line-soft);}
+    .process-item:nth-child(2n){border-right:none;}
+  }
+  @media (max-width:560px){ .process-list{grid-template-columns:1fr;} }
+
+  /* CTA / form section */
+  .cta-section .wrap{
+    display:grid;grid-template-columns:1fr 420px;gap:56px;align-items:start;
+  }
+  .cta-copy h2{font-size:30px;font-weight:600;margin-bottom:16px;line-height:1.15;}
+  .cta-copy p{color:var(--text-dim);font-size:15.5px;max-width:420px;margin-bottom:28px;}
+  .cta-copy ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+  .cta-copy li{display:flex;gap:10px;font-size:14px;color:var(--text-dim);align-items:baseline;}
+  .cta-copy li::before{content:'';width:8px;height:1px;background:var(--accent);margin-top:8px;flex:none;}
+
+  .order-sheet{background:var(--surface);border:1px solid var(--line);padding:28px;}
+  .order-sheet-head{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-dim);margin-bottom:20px;letter-spacing:0.04em;border-bottom:1px solid var(--line-soft);padding-bottom:14px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:12px;color:var(--text-dim);margin-bottom:7px;font-family:'JetBrains Mono',monospace;letter-spacing:0.03em;}
+  .field input{
+    width:100%;background:var(--surface-2);border:1px solid var(--line);color:var(--text);
+    padding:12px 13px;font-size:14px;font-family:'Inter',sans-serif;border-radius:2px;outline:none;transition:border-color .15s;
+  }
+  .field input:focus{border-color:var(--accent);}
+  .field input::placeholder{color:#5C666B;}
+  .order-sheet .btn{width:100%;margin-top:6px;padding:14px;font-size:14.5px;}
+  .fine{font-size:11.5px;color:var(--text-dim);margin-top:14px;text-align:center;}
+  @media (max-width:860px){ .cta-section .wrap{grid-template-columns:1fr;} }
+
+  footer{padding:36px 0;border-top:1px solid var(--line-soft);}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--text-dim);flex-wrap:wrap;gap:10px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">
+      <svg class="mark" viewBox="0 0 24 24" fill="none"><path d="M2 18 L2 12 Q12 4 22 12 L22 18" stroke="#FF5A1F" stroke-width="2"/><line x1="2" y1="18" x2="22" y2="18" stroke="#EDEFF0" stroke-width="2"/></svg>
+      СТРОЙМЕТАЛЛ
     </div>
-  </body>
+    <nav>
+      <a class="navlink" href="#usp">Почему мы</a>
+      <a class="navlink" href="#process">Как строим</a>
+      <a class="navlink" href="#order">Расчёт стоимости</a>
+      <span class="phone">+7 (495) 000-00-00</span>
+    </nav>
+    <a href="#order" class="btn-outline">Рассчитать стоимость</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Промышленное строительство · РФ</span>
+      <h1>Стальной каркас,<br>который держит<br>пролёт <em>до 60 м</em></h1>
+      <p class="lead">Проектируем и строим ангары, склады и цеха из ЛСТК и металлоконструкций — от расчёта нагрузок до сдачи объекта под ключ.</p>
+      <div class="hero-ctas">
+        <a href="#order" class="btn">Получить расчёт за 24 часа</a>
+        <a href="#process" class="btn-outline">Как проходит стройка</a>
+      </div>
+      <div class="stats-strip">
+        <div><div class="num">240+</div><div class="lbl">построенных объектов</div></div>
+        <div><div class="num">12</div><div class="lbl">лет на рынке</div></div>
+        <div><div class="num">45</div><div class="lbl">дней — минимальный монтаж</div></div>
+        <div><div class="num">10</div><div class="lbl">лет гарантии на каркас</div></div>
+      </div>
+    </div>
+
+    <div class="blueprint">
+      <div class="blueprint-label"><span>ЧЕРТЁЖ · СЕЧЕНИЕ А-А</span><span>М 1:200</span></div>
+      <svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 260 L40 150 Q40 60 210 55 Q380 60 380 150 L380 260" fill="none" stroke="#EDEFF0" stroke-width="2"/>
+        <line x1="40" y1="260" x2="380" y2="260" stroke="#EDEFF0" stroke-width="2"/>
+        <line x1="90" y1="150" x2="90" y2="60" stroke="#3A4248" stroke-width="1"/>
+        <line x1="140" y1="150" x2="150" y2="63" stroke="#3A4248" stroke-width="1"/>
+        <line x1="210" y1="150" x2="210" y2="58" stroke="#3A4248" stroke-width="1"/>
+        <line x1="280" y1="150" x2="270" y2="63" stroke="#3A4248" stroke-width="1"/>
+        <line x1="330" y1="150" x2="330" y2="60" stroke="#3A4248" stroke-width="1"/>
+        <line x1="40" y1="150" x2="380" y2="150" stroke="#2A3136" stroke-width="1" stroke-dasharray="3 4"/>
+        <g stroke="#FF5A1F" stroke-width="1">
+          <line x1="40" y1="285" x2="40" y2="300"/>
+          <line x1="380" y1="285" x2="380" y2="300"/>
+          <line x1="40" y1="293" x2="380" y2="293" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        </g>
+        <text x="210" y="288" text-anchor="middle" fill="#FF5A1F" font-family="JetBrains Mono" font-size="12">24 000 мм</text>
+        <g stroke="#FF5A1F" stroke-width="1">
+          <line x1="400" y1="55" x2="415" y2="55"/>
+          <line x1="400" y1="260" x2="415" y2="260"/>
+          <line x1="408" y1="55" x2="408" y2="260" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        </g>
+        <text x="411" y="160" fill="#FF5A1F" font-family="JetBrains Mono" font-size="12" transform="rotate(90 411 160)" text-anchor="middle">9 500 мм</text>
+        <defs>
+          <marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6" fill="none" stroke="#FF5A1F" stroke-width="1"/>
+          </marker>
+        </defs>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="dim-divider"><span class="mono">01</span><span class="tick"></span><div class="rule"></div><span class="mono">USP · ХАРАКТЕРИСТИКИ</span></div>
+
+<section class="section" id="usp">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Технические преимущества</span>
+      <h2>Почему заказчики выбирают стальной каркас</h2>
+    </div>
+    <div class="spec-grid">
+      <div class="spec-card">
+        <div class="spec-value">60<span class="spec-unit">м</span></div>
+        <h3>Пролёт без опор</h3>
+        <p>Свободное внутреннее пространство для техники, стеллажей и производственных линий.</p>
+      </div>
+      <div class="spec-card">
+        <div class="spec-value">180<span class="spec-unit">кг/м²</span></div>
+        <h3>Снеговая нагрузка</h3>
+        <p>Расчёт по СП 20.13330 для вашего региона — от Краснодара до Якутии.</p>
+      </div>
+      <div class="spec-card">
+        <div class="spec-value">45<span class="spec-unit">дней</span></div>
+        <h3>Срок монтажа</h3>
+        <p>От завоза металлоконструкций до сдачи каркаса — без простоев по вине подрядчика.</p>
+      </div>
+      <div class="spec-card">
+        <div class="spec-value">10<span class="spec-unit">лет</span></div>
+        <h3>Гарантия</h3>
+        <p>На металлоконструкции и антикоррозийную обработку каркаса.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dim-divider"><span class="mono">02</span><span class="tick"></span><div class="rule"></div><span class="mono">ЭТАПЫ РАБОТ</span></div>
+
+<section class="section process-section" id="process">
+  <div class="wrap" style="padding-top:56px;padding-bottom:56px;">
+    <div class="section-head">
+      <span class="kicker">Регламент строительства</span>
+      <h2>Как проходит строительство ангара</h2>
+    </div>
+    <div class="process-list">
+      <div class="process-item">
+        <div class="step-num">01</div>
+        <h3>Проект и расчёт нагрузок</h3>
+        <p>Замер участка, расчёт снеговой и ветровой нагрузки, эскизный проект и смета.</p>
+        <div class="step-days">5–10 дней</div>
+      </div>
+      <div class="process-item">
+        <div class="step-num">02</div>
+        <h3>Изготовление металлоконструкций</h3>
+        <p>Раскрой, сварка и антикоррозийная обработка каркаса на собственном производстве.</p>
+        <div class="step-days">15–25 дней</div>
+      </div>
+      <div class="process-item">
+        <div class="step-num">03</div>
+        <h3>Фундамент</h3>
+        <p>Устройство свайного или монолитного фундамента под расчётные нагрузки каркаса.</p>
+        <div class="step-days">7–14 дней</div>
+      </div>
+      <div class="process-item">
+        <div class="step-num">04</div>
+        <h3>Монтаж каркаса и обшивки</h3>
+        <p>Сборка стального каркаса, монтаж кровли и стенового сэндвич-профлиста.</p>
+        <div class="step-days">10–20 дней</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dim-divider"><span class="mono">03</span><span class="tick"></span><div class="rule"></div><span class="mono">ЗАЯВКА НА РАСЧЁТ</span></div>
+
+<section class="section cta-section" id="order">
+  <div class="wrap">
+    <div class="cta-copy">
+      <h2>Рассчитаем стоимость вашего ангара за 24 часа</h2>
+      <p>Пришлём смету с разбивкой по фундаменту, каркасу и обшивке — на основе площади, региона и назначения объекта.</p>
+      <ul>
+        <li>Расчёт нагрузок под ваш регион</li>
+        <li>Смета с разбивкой по этапам</li>
+        <li>Бесплатный выезд инженера на участок</li>
+      </ul>
+    </div>
+    <div class="order-sheet">
+      <div class="order-sheet-head"><span>ЗАЯВКА №&nbsp;—</span><span>СРОК ОТВЕТА: 24Ч</span></div>
+      <div class="field">
+        <label>Имя</label>
+        <input type="text" placeholder="Как к вам обращаться">
+      </div>
+      <div class="field">
+        <label>Телефон</label>
+        <input type="tel" placeholder="+7 (___) ___-__-__">
+      </div>
+      <div class="field">
+        <label>Площадь ангара, м²</label>
+        <input type="text" placeholder="Например, 1200">
+      </div>
+      <button class="btn">Отправить заявку</button>
+      <p class="fine">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Стройметалл — строительство ангаров и промышленных зданий</span>
+    <span>Прототип лендинга · первые 4 блока</span>
+  </div>
+</footer>
+
+</body>
 </html>
